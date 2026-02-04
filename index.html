@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>You Are My Valentine ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+
+    background:
+      linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+      url("sabkuch.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:#fff;
+    padding:30px;
+    border-radius:25px;
+    backdrop-filter:blur(6px);
+    background:rgba(255,255,255,0.12);
+    box-shadow:0 0 40px rgba(255,105,180,0.6);
+    position:relative;
+}
+
+.top-gif img{width:220px;}
+
+h1{
+    font-size:38px;
+    animation:heartbeat 1.5s infinite;
+}
+
+button{
+    padding:14px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    margin:10px;
+    cursor:pointer;
+}
+
+.yes{background:#ff006e;color:#fff;}
+
+.no,.avoid{
+    background:#fff;
+    color:#ff006e;
+    position:absolute;
+    pointer-events:none;
+}
+
+.section{display:none;}
+
+@keyframes heartbeat{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+    100%{transform:scale(1)}
+}
+
+/* ❤️ Hearts */
+.heart{
+    position:fixed;
+    font-size:22px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);opacity:0;}
+}
+
+/* ✨ Glow */
+.decorate{
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{box-shadow:0 0 15px pink;}
+    to{box-shadow:0 0 40px hotpink;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+<source src="o-sanam-akhil-sachdeva_fKyrqQAW.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- STEP 1 -->
+<div id="stage1">
+    <div class="top-gif"><img src="fight.gif"></div>
+    <h1>You Are My Valentine ❤️</h1>
+    <button class="yes" id="yesBtn">YES 💘</button>
+    <button class="no" id="noBtn">NO 💔</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="section" id="stage2">
+    <div class="top-gif"><img src="kiss.gif"></div>
+    <p>
+        Tumhari baahon me hi sukoon hai ❤️<br>
+        Bas wahi chahiye 🫂
+    </p>
+    <button class="yes" id="nextBtn">NEXT ➡️</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="section" id="stage3">
+    <h2>Kya karna pasand karoge? 💖</h2>
+    <button class="yes" onclick="openOption('kiss')">😘 Kiss</button><br>
+    <button class="yes" onclick="openOption('hug')">🤗 Hug</button><br>
+    <button class="yes" onclick="openOption('all')">💞 Sab Kuch</button><br>
+    <button class="avoid" id="avoidBtn">❌ Kuch Nahi</button>
+</div>
+
+<!-- RESULT -->
+<div class="section decorate" id="result">
+    <img id="resultImg" width="260"><br>
+    <button class="yes" onclick="goBack()">⬅ Back</button>
+</div>
+
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+document.body.addEventListener("click",()=>music.play(),{once:true});
+
+/* 🚫 NO / Avoid movement */
+function moveLR(btn){
+    btn.style.left=(Math.random()<0.5?20:window.innerWidth-140)+"px";
+    btn.style.top=Math.random()*(window.innerHeight-120)+"px";
+}
+setInterval(()=>moveLR(noBtn),900);
+setInterval(()=>moveLR(avoidBtn),900);
+
+/* YES */
+yesBtn.onclick=()=>{
+    stage1.style.display="none";
+    stage2.style.display="block";
+    heartRain();
+};
+
+/* NEXT */
+nextBtn.onclick=()=>{
+    stage2.style.display="none";
+    stage3.style.display="block";
+};
+
+/* OPTIONS */
+function openOption(type){
+    stage3.style.display="none";
+    result.style.display="block";
+    heartRain();
+
+    if(type==="kiss") resultImg.src="kiss1.gif";
+    if(type==="hug") resultImg.src="hug.gif";
+    if(type==="all") resultImg.src="sabkuch.jpg";
+}
+
+function goBack(){
+    result.style.display="none";
+    stage3.style.display="block";
+}
+
+/* ❤️ Heart rain */
+function heartRain(){
+    for(let i=0;i<30;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
